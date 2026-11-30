@@ -3,9 +3,9 @@
 This is a [Kodi](https://kodi.tv) input stream addon for RTMP.
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL%20v2+-blue.svg)](LICENSE.md)
-[![Build Status](https://dev.azure.com/teamkodi/binary-addons/_apis/build/status/xbmc.inputstream.rtmp?branchName=Nexus)](https://dev.azure.com/teamkodi/binary-addons/_build/latest?definitionId=29&branchName=Nexus)
-[![Build Status](https://jenkins.kodi.tv/view/Addons/job/xbmc/job/inputstream.rtmp/job/Nexus/badge/icon)](https://jenkins.kodi.tv/blue/organizations/jenkins/xbmc%2Finputstream.rtmp/branches/)
-<!--- [![Build Status](https://ci.appveyor.com/api/projects/status/github/xbmc/inputstream.rtmp?branch=Nexus&svg=true)](https://ci.appveyor.com/project/xbmc/inputstream-rtmp?branch=Nexus) -->
+[![Build Status](https://dev.azure.com/teamkodi/binary-addons/_apis/build/status/xbmc.inputstream.rtmp?branchName=Piers)](https://dev.azure.com/teamkodi/binary-addons/_build/latest?definitionId=29&branchName=Piers)
+[![Build Status](https://jenkins.kodi.tv/view/Addons/job/xbmc/job/inputstream.rtmp/job/Piers/badge/icon)](https://jenkins.kodi.tv/blue/organizations/jenkins/xbmc%2Finputstream.rtmp/branches/)
+<!--- [![Build Status](https://ci.appveyor.com/api/projects/status/github/xbmc/inputstream.rtmp?branch=Piers&svg=true)](https://ci.appveyor.com/project/xbmc/inputstream-rtmp?branch=Piers) -->
 
 ## Build instructions
 
@@ -18,8 +18,8 @@ Also make sure you follow this README from the branch in question.
 The following instructions assume you will have built Kodi already in the `kodi-build` directory 
 suggested by the README.
 
-1. `git clone --branch master https://github.com/xbmc/xbmc.git`
-2. `git clone --branch Nexus https://github.com/xbmc/inputstream.rtmp.git`
+1. `git clone --branch Piers https://github.com/xbmc/xbmc.git`
+2. `git clone --branch Piers https://github.com/xbmc/inputstream.rtmp.git`
 3. `cd inputstream.rtmp && mkdir build && cd build`
 4. `cmake -DADDONS_TO_BUILD=inputstream.rtmp -DADDON_SRC_PREFIX=../.. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=../../xbmc/kodi-build/addons -DPACKAGE_ZIP=1 ../../xbmc/cmake/addons`
 5. `make`
