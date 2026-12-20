@@ -8,6 +8,12 @@ else()
   set(SYS posix)
 endif()
 
+# OpenSSL can come from outside the add-on depends: Kodi provides it on wasm
+set(RTMP_INC "-I${OUTPUT_DIR}/include")
+if(OPENSSL_INCLUDE_DIR)
+  string(APPEND RTMP_INC " -I${OPENSSL_INCLUDE_DIR}")
+endif()
+
 # Build only the static library using upstream Makefile overrides. _DEBUG
 # enables upstream protocol test data and references tool-only dump streams.
 include(ExternalProject)
@@ -16,7 +22,7 @@ externalproject_add(librtmp
                     CONFIGURE_COMMAND ""
                     BUILD_COMMAND $(MAKE) -C <SOURCE_DIR>/librtmp all librtmp.pc
                                   SHARED= SYS=${SYS} CRYPTO=OPENSSL
-                                  "prefix=${OUTPUT_DIR}" "INC=-I${OUTPUT_DIR}/include"
+                                  "prefix=${OUTPUT_DIR}" "INC=${RTMP_INC}"
                                   "XCFLAGS=${CMAKE_C_FLAGS} -fPIC" XDEF=-U_DEBUG
                                   "CC=${CMAKE_C_COMPILER}" "AR=${CMAKE_AR}"
                     INSTALL_COMMAND "")
